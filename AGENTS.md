@@ -1,4 +1,6 @@
-# agent collaboration
+# AGENTS.md — mudra
+
+> the doctrine of the home is `~/cyber/AGENTS.md`; it applies here first. Claude Code receives both files at session start through `~/.config/cyber/agents-md.nu`; other agents read them in order.
 
 principles for working with AI coding agents across any project. this page is the bootstrap entry point — read it and the four foundational documents to have complete development context:
 
@@ -360,7 +362,7 @@ project/
 │   ├── grammar.md       formal grammar (if applicable)
 │   ├── ir.md            internal representations
 │   ├── quality.md       review methodology
-│   └── props/           design proposals (draft → accepted → implemented)
+│   └── projects/           design projects (draft → accepted → implemented)
 ├── docs/                documentation (Diataxis framework)
 │   ├── tutorials/       learning by building
 │   ├── guides/          task-oriented how-tos
@@ -369,7 +371,7 @@ project/
 │   ├── plans/           design decisions and implementation plans
 │   ├── audits/          audit logs and summaries
 │   └── other/           performance reports, analysis, findings
-├── CLAUDE.md            agent instructions (project-specific)
+├── AGENTS.md            agent instructions (project-specific)
 ├── LICENSE.md           license (links to canonical source)
 └── README.md            project entry point
 ```
@@ -396,13 +398,13 @@ when code and reference disagree, fix reference first, then propagate.
 docs/ is documentation — teaches, guides, explains. organized by the
 reader's needs (Diataxis). references spec but does not duplicate it.
 
-## design proposals
+## design projects
 
-`specs/props/` holds proposals for changes not yet committed to
-the spec. each proposal has status frontmatter (draft, accepted,
-rejected, implemented). proposals document desire before commitment.
-accepted proposals migrate to the relevant specs/ file.
-rejected proposals stay for rationale.
+`projects/` holds projects for changes not yet committed to
+the spec. each project has status frontmatter (draft, accepted,
+rejected, implemented). projects document desire before commitment.
+accepted projects migrate to the relevant specs/ file.
+rejected projects stay for rationale.
 
 ## agent state
 
@@ -421,7 +423,7 @@ configuration lives alongside the target code, not in the root.
 
 every project has files that should not be modified without explicit
 discussion: dependency manifests, canonical reference structure,
-target configurations, license. document these in CLAUDE.md.
+target configurations, license. document these in AGENTS.md.
 
 ## git workflow
 
@@ -434,7 +436,7 @@ target configurations, license. document these in CLAUDE.md.
 ## companion repos
 
 when a system spans multiple repos, document the relationship in
-CLAUDE.md: what each repo does, how they depend on each other,
+AGENTS.md: what each repo does, how they depend on each other,
 how to rebuild after changes, and how to reference files across repos.
 use repo-qualified paths (e.g. `trident/src/` vs `trisha/src/`).
 
@@ -490,8 +492,8 @@ specs/           canonical specification (separate from docs/)
 ├── language.md      types, operators, builtins
 ├── grammar.md       formal grammar
 ├── ir.md            intermediate representation
-├── props/           design proposals (not yet spec)
-│   └── README.md    proposal lifecycle: draft → accepted → rejected → implemented
+├── projects/           design projects (not yet spec)
+│   └── README.md    project lifecycle: draft → accepted → rejected → implemented
 └── quality.md       review methodology
 ```
 
@@ -505,9 +507,9 @@ reality.
 specs/ is not documentation — it is specification. docs/ explains
 and teaches. specs/ defines.
 
-## design proposals
+## design projects
 
-proposals for future changes live in `specs/props/`. each proposal
+projects for future changes live in `projects/`. each project
 is a standalone markdown file with status frontmatter:
 
 | status | meaning |
@@ -517,7 +519,7 @@ is a standalone markdown file with status frontmatter:
 | rejected | decided against, kept for rationale |
 | implemented | done — migrated to the relevant spec file |
 
-proposals are not spec. they document desire before commitment.
+projects are not spec. they document desire before commitment.
 
 ## spec before code
 
