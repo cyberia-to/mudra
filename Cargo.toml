@@ -49,7 +49,7 @@ nebu = { package = "strata-nebu", version = "0.1", path = "../strata/nebu/rs", o
 
 # phase 2e — actual proving pipeline (nox program → zheng proof). Heavy; opt-in.
 nox = { package = "cyber-nox", version = "0.3", path = "../nox/rs", optional = true }
-zheng = { version = "0.4", path = "../zheng/rs", optional = true }
+zheng = { version = "0.4", path = "../zheng/rs", optional = true, features = ["legacy"] }  # the 0.3 trace API mudra's demo proves with; off it by mudra PR 20
 
 # secp256k1 — always on: `domain.rs` (fresh identity) and `claim.rs`'s
 # general ADR-036 sign/verify need it with or without the `bridge` feature.

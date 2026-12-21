@@ -1,5 +1,5 @@
-//! Frozen mudra 348c46195388ac009667144987511a0e33bdc859 outputs.
-//! Capture source hashes are recorded by soft3's neuron convergence audit.
+//! Domain key vectors, re-pinned on hemera 0.4 (2026-12-21) by `examples/domain_vectors.rs`; the hemera 0.3 bytes
+//! (mudra 348c46195388ac009667144987511a0e33bdc859) are in git history.
 use mudra::{claim,domain::DomainKey};
 fn hex(b:&[u8])->String {b.iter().map(|b|format!("{b:02x}")).collect()}
 #[test]
