@@ -39,6 +39,7 @@ pub mod claim;
 pub use neuron_id::NeuronId;
 pub mod cosmos;
 pub mod domain;
+pub mod eip191;
 pub mod neuron;
 #[cfg(feature = "prove")]
 pub mod proof;
