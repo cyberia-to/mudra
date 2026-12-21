@@ -73,7 +73,7 @@ pub fn hash(message: &[u8]) -> [u8; 32] {
 
 /// EIP-55 mixed-case hex of a 20-byte address, with `0x`.
 pub fn checksum(address: &[u8; 20]) -> String {
-    let lower: String = address.iter().map(|b| format!("{b:02x}")).collect();
+    let lower = crate::claim::to_hex(address);
     let mask = keccak256(lower.as_bytes());
     let mut out = String::with_capacity(42);
     out.push_str("0x");
@@ -88,14 +88,14 @@ pub fn checksum(address: &[u8; 20]) -> String {
 pub fn parse_hex(signature: &str) -> Result<[u8; 65], Error> {
     let s = signature.trim();
     let s = s.strip_prefix("0x").unwrap_or(s);
-    if s.len() != 130 || !s.is_ascii() {
+    if s.len() != 130 {
         return Err(Error::Length);
     }
-    let mut out = [0u8; 65];
-    for (i, byte) in out.iter_mut().enumerate() {
-        *byte = u8::from_str_radix(&s[2 * i..2 * i + 2], 16).map_err(|_| Error::Length)?;
-    }
-    Ok(out)
+    // one hex decoder for the crate: claim.rs owns it and takes only ASCII hex
+    // digit pairs. `u8::from_str_radix` reads a leading `+` ("+f" as 0x0f), so
+    // it would give one 65-byte signature many spellings on the wire
+    // (mudra/audit/mudra-identity-readiness.md, repaired there in claim.rs).
+    crate::claim::from_hex(s).and_then(|v| v.try_into().ok()).ok_or(Error::Length)
 }
 
 /// The key that signed `message` with `personal_sign`.

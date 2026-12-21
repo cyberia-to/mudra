@@ -79,6 +79,18 @@ fn malformed_signatures_are_refused() {
 }
 
 #[test]
+fn a_plus_spelled_byte_is_not_hex() {
+    // `u8::from_str_radix` takes a leading `+`, so a slicing parser read "+f"
+    // as 0x0f and one 65-byte signature had many spellings. claim.rs was
+    // repaired for this (its `from_hex("+f") == None`); parse_hex now shares
+    // that decoder, so a plus-spelled byte is refused at either end.
+    let digits = &VECTORS[0].1[2..];
+    assert_eq!(digits.len(), 130);
+    assert_eq!(eip191::parse_hex(&format!("0x+f{}", &digits[2..])), Err(Error::Length));
+    assert_eq!(eip191::parse_hex(&format!("0x{}+f", &digits[..128])), Err(Error::Length));
+}
+
+#[test]
 fn an_upper_half_s_names_the_same_key() {
     // s' = n − s with v flipped is the same signature in the other half
     let sig = eip191::parse_hex(VECTORS[0].1).unwrap();
