@@ -67,6 +67,8 @@ zheng = { version = "0.3", path = "../zheng/rs", optional = true }
 # line alone, ~65KB of the ~89KB the migration first appeared to cost.
 k256 = { version = "0.13", default-features = false, features = ["ecdsa", "arithmetic", "alloc"] }
 sha2 = "0.10"
+# keccak-256 of the wallet evidence (src/eip191.rs, specs/wallet-evidence.md); no defaults, as k256 above
+sha3 = { version = "0.10", default-features = false }
 ripemd = "0.1"
 bech32 = "0.11"
 base64 = "0.22"

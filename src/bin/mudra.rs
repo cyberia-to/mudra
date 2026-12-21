@@ -75,13 +75,14 @@ fn banner() {
 
 fn help() {
     println!(
-        "{}\n  {}\n  {}\n  {}\n  {}\n  {}\n\n  {}\n    {}\n\n  {}",
+        "{}\n  {}\n  {}\n  {}\n  {}\n  {}\n  {}\n\n  {}\n    {}\n\n  {}",
         dim("commands"),
         format!("{}                    {}", bold("new"), dim("generate a fresh 24-word wallet")),
         format!("{}     {}", bold("derive <spell…>"), dim("spell → pussy/bostrom address, pubkey, neuron")),
         format!("{}     {}", bold("neuron <spell…>"), dim("native neuron id = Hemera(pubkey)")),
         format!("{}      {}", bold("claim <spell…>"), dim("sign a claim binding the legacy key → neuron")),
         format!("{}          {}", bold("verify <claim>"), dim("verify a migration claim")),
+        format!("{} {}", bold("eip191 <file> <sig>"), dim("a wallet's personal_sign → address and neuron")),
         dim("flags"),
         format!("{}   {}", bold("--bostrom"), dim("use the bostrom prefix instead of pussy")),
         dim("spell words follow the subcommand; default prefix is pussy"),
@@ -132,6 +133,16 @@ fn cmd_claim(spell: &str, hrp: &str) {
     field("neuron", &green(&hex(&c.neuron)));
     println!("  {} {}", dim("claim"), yellow(&c.encode()));
     println!("  {}", dim("↑ paste this into `mudra verify`"));
+}
+
+/// A wallet's `personal_sign` over a file's exact bytes → its address and neuron
+/// (specs/wallet-evidence.md). Plain lines on stdout: callers parse them.
+fn cmd_eip191(file: &str, signature: &str) {
+    let message = std::fs::read(file).unwrap_or_else(|e| die(format!("{file}: {e}")));
+    let sig = mudra::eip191::parse_hex(signature).unwrap_or_else(|e| die(e));
+    let signer = mudra::eip191::recover(&message, &sig).unwrap_or_else(|e| die(e));
+    println!("address {}", signer.address_checksum());
+    println!("neuron {}", hex(&signer.neuron));
 }
 
 fn cmd_verify(input: &str, hrp: &str) {
@@ -219,6 +230,14 @@ fn main() {
                 die("usage: mudra verify <claim>");
             }
             cmd_verify(&rest, hrp);
+        }
+        "eip191" => {
+            // the message is a file's exact bytes: the spell-joining of `rest` would re-encode it
+            let words: Vec<&String> = args.iter().filter(|a| a.as_str() != "--bostrom").skip(1).collect();
+            if words.len() != 2 {
+                die("usage: mudra eip191 <message-file> <signature>");
+            }
+            cmd_eip191(words[0], words[1]);
         }
         other => die(format!("unknown command: {other}  (try: mudra help)")),
     }
