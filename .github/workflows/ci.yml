@@ -30,17 +30,14 @@ env:
   NEURON_REF: ""
   # empty = strata's default branch
   STRATA_REF: ""
-  # hemera's 0.4 line; set to main once hemera#25 (release/0.4 -> main) lands
-  HEMERA_REF: release/0.4
-  # lens's 0.2 line; set to master once lens#36 lands
-  LENS_REF: release/0.2
-  # nox's 0.4 line; set to master once the nox landing lands
-  NOX_REF: release/0.4
-  # zheng#82 (feat/hemera-0.4-tier -> master), mudra's companion in this set;
-  # set to master once #82 lands, which is the ref that outlives it. Not
-  # release/0.4 or master yet: both are still on hemera 0.3, so neither
-  # carries this tier.
-  ZHENG_REF: feat/hemera-0.4-tier
+  # hemera, lens, nox and zheng: empty = each one's default branch, which
+  # carries the hemera 0.4 tier once the set this workflow came with lands
+  # (hemera#28, nox#47, lens#43, zheng#82). Before the set lands, this stand
+  # cannot hold it; the combine's set build is the gate then.
+  HEMERA_REF: ""
+  LENS_REF: ""
+  NOX_REF: ""
+  ZHENG_REF: ""
   # empty = honeycrisp's default branch
   HONEYCRISP_REF: ""
 
