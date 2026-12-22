@@ -10,7 +10,11 @@
 # The `lockfile` job resolves that stand and uploads the resulting Cargo.lock as
 # an artifact so it can be committed.
 # The `test` job runs `cargo test --locked`, exactly the release train's
-# `stack-mudra` gate (default features only: `bridge`; `prove` is off).
+# `stack-mudra` gate (default features only: `bridge`; `prove` is off), and
+# then `cargo test --locked --features prove`, the only gate on the proof
+# stack this tier move takes — nox 0.3 and zheng 0.4 with its `legacy` trace
+# API, reached from src/proof/prove.rs and from nothing the default build
+# compiles.
 name: CI
 
 on:
@@ -32,9 +36,11 @@ env:
   LENS_REF: release/0.2
   # nox's 0.4 line; set to master once the nox landing lands
   NOX_REF: release/0.4
-  # zheng#73, the hemera 0.4 sweep; set to release/0.4 once #73 merges there,
-  # master once the zheng landing lands
-  ZHENG_REF: ci/hemera-0.4-sweep
+  # zheng#82 (feat/hemera-0.4-tier -> master), mudra's companion in this set;
+  # set to master once #82 lands, which is the ref that outlives it. Not
+  # release/0.4 or master yet: both are still on hemera 0.3, so neither
+  # carries this tier.
+  ZHENG_REF: feat/hemera-0.4-tier
   # empty = honeycrisp's default branch
   HONEYCRISP_REF: ""
 
@@ -145,4 +151,7 @@ jobs:
           workspaces: mudra
       - name: cargo test
         run: cargo test --locked
+        working-directory: mudra
+      - name: cargo test --features prove
+        run: cargo test --locked --features prove
         working-directory: mudra

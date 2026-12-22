@@ -1,5 +1,5 @@
-//! Prints `tests/fixtures/domain-v1.json` from this build: the domain keys of seed [7; 32] for the fixture's rows,
-//! their native ids, ADR-036 documents and signatures. Re-pin with
+//! Prints `tests/fixtures/domain-v1.json` from this build: for each row of the fixture, the domain key of that row's
+//! own `entropy_hex`, its native id, ADR-036 document and signature. Re-pin with
 //! `cargo run --example domain_vectors -- tests/fixtures/domain-v1.json > /tmp/d.json`, then move it over the fixture.
 use mudra::{claim, domain::DomainKey};
 
@@ -13,7 +13,11 @@ fn main() {
     let mut out = Vec::new();
     for row in rows.as_array().expect("rows") {
         let (domain, hrp, body) = (row["domain"].as_str().unwrap(), row["hrp"].as_str().unwrap(), row["body"].as_str().unwrap());
-        let key = DomainKey::derive(&[7; 32], domain, hrp).expect("derive");
+        let entropy: [u8; 32] = hex::decode(row["entropy_hex"].as_str().expect("entropy_hex"))
+            .expect("entropy_hex is hex")
+            .try_into()
+            .expect("entropy_hex is 32 bytes");
+        let key = DomainKey::derive(&entropy, domain, hrp).expect("derive");
         let mut r = row.clone();
         r["address"] = key.bech32.clone().into();
         r["pubkey_hex"] = hex(&key.pubkey).into();

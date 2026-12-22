@@ -6,7 +6,8 @@ fn hex(b:&[u8])->String {b.iter().map(|b|format!("{b:02x}")).collect()}
 fn domain_addresses_native_ids_adr036_docs_and_signatures_match_legacy_bytes(){
     let rows:serde_json::Value=serde_json::from_str(include_str!("fixtures/domain-v1.json")).unwrap();
     for row in rows.as_array().unwrap(){
-        let key=DomainKey::derive(&[7;32],row["domain"].as_str().unwrap(),row["hrp"].as_str().unwrap()).unwrap();
+        let entropy:[u8;32]=hex::decode(row["entropy_hex"].as_str().unwrap()).unwrap().try_into().unwrap();
+        let key=DomainKey::derive(&entropy,row["domain"].as_str().unwrap(),row["hrp"].as_str().unwrap()).unwrap();
         let body=row["body"].as_str().unwrap().as_bytes();
         assert_eq!(key.bech32,row["address"]);assert_eq!(hex(&key.pubkey),row["pubkey_hex"]);
         assert_eq!(hex(&key.native),row["native_hex"]);
