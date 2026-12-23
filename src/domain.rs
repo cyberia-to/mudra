@@ -15,12 +15,20 @@
 //! unlinkability across domains only needs the hash to be domain-bound, which
 //! `Hemera(entropy ‖ domain)` already is.
 //!
-//! This profile remains secp256k1 with its existing domain KDF, address and
-//! ADR-036 sign bytes. The supported native action profile also uses the
-//! existing compressed-key identity; proof-native/post-quantum authentication
-//! requires a separately versioned implemented profile. Neither renaming a
-//! runtime component nor adding a prog rotates this browser key. Historical
-//! claims and their verifier remain readable after migration.
+//! This profile remains secp256k1, with the same domain KDF, address format
+//! and ADR-036 sign bytes — the same shape, but not the same bytes. `Hemera`
+//! is the tier's hash, so moving to hemera 0.4 (2026-12-21) rotates the
+//! scalar, and with it the pubkey, address, native id and signature of every
+//! `(entropy, domain)` pair: an identity minted in a browser under hemera 0.3
+//! does not derive again under 0.4. The re-pinned vectors are
+//! `tests/fixtures/domain-v1.json`; the hemera 0.3 bytes are in git history,
+//! as `tests/domain_compat.rs` records. The supported native action profile
+//! also uses the existing compressed-key identity; proof-native/post-quantum
+//! authentication requires a separately versioned implemented profile.
+//! Neither renaming a runtime component nor adding a prog rotates this
+//! browser key — only a change of the tier hash does. Historical claims and
+//! their verifier remain readable after migration: verification reads the
+//! pubkey recorded with the claim, it does not re-derive it from entropy.
 //!
 //! reuses [`crate::cosmos`] for bech32 encoding and the same `Hemera(pubkey)`
 //! native-id convention [`crate::claim::neuron_of`] uses — one bech32
